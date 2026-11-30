@@ -8,3 +8,17 @@
 
 # Lag et eksempel-script hvor du kaller funksjonen med to lister og skriver ut resultatet. (2%)
 # Skriv svaret ditt her. Endringer blir lagret automatisk.
+
+def funksjon(liste1, liste2):
+    liste3 = []
+    for i in range(min(len(liste1), len(liste2))):
+        if liste2[i] > 0:
+            liste3.append(liste1[i])
+        else:
+            liste3.append(0)
+    return liste3
+
+liste_1 = [6, 3, -1, 4, 2, 4]
+liste_2 = [1, 3, -1, -1, 3, 2, -1, 6, 5]
+liste_4 = funksjon(liste_1, liste_2)
+print(liste_4)
