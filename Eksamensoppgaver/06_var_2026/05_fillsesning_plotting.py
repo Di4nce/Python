@@ -29,3 +29,30 @@
 # som tar inn masse og fart og regner ut kinetisk energi, kanskje fra oppgave 3, "Enkel Funksjon".
 # Bruk verdien 10 for masse og verdier fra fila for fart. (4%) 
 # Skriv svaret ditt her. Endringer blir lagret automatisk.
+import matplotlib.pyplot as plt
+
+tider = list()
+hastigheter = list()
+energier = list()
+with open("hastigheter.txt", mode="r", encoding="UTF8") as filen:
+    filen.readline() # Hopper over første linjen siden vi ikke trenger dette
+    linje_nr = 1
+    for linje in filen:
+        linje_nr += 1
+        try:
+            komponenter = linje.split(";") # Vi må splitte på ;
+            hastighet = komponenter[1].replace(",", ".") # Må få gjort om fra norsk ,
+            energi = kinetisk_energi(10, hastighet)
+            energier.append(float(energi))
+            tider.append(int(komponenter[0]))
+            hastigheter.append(float(hastighet)) # Må være float siden vi har desimal
+        except (ValueError, TypeError, IndexError):
+            print(f"Feilformatert i linje {linje_nr}, hoppet over")
+print(tider)
+print(hastigheter)
+
+plt.subplot(1, 2, 1)
+plt.plot(tider, hastigheter)
+plt.subplot(1, 2, 2)
+plt.plot(tider, energier)
+plt.show()
