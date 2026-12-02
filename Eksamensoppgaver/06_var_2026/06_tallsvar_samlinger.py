@@ -4,13 +4,13 @@
 # liste = [3, 5, 2, 1, 4]
 # liste2 = [10, 11, 12, 13, 14, 15, 16, 17, 18]
 # liste3 = liste
-# liste3.sort()
+# liste3.sort() 
 # print(liste[3])         #1
 # liste4 = liste2[1:6:2]
 # print(len(liste4))    #2 
 
-# Hva blir skrevet ut av den første print-setningen (markert #1)?:    
-# Hva blir skrevet ut av den andre print-setningen (markert #2)?:
+# Hva blir skrevet ut av den første print-setningen (markert #1)?:   # 1 2 3 4 5, 4 blir skrevet ut 
+# Hva blir skrevet ut av den andre print-setningen (markert #2)?: # 11, 13, 15, 3 blir skrevet ut
                                                   
 # Gitt følgende kode: 
 # test = dict()
@@ -23,7 +23,7 @@
 #     resultat += test[a]
 # print(resultat)
 
-# Hva blir skrevet ut?
+# Hva blir skrevet ut? # 7+2+3 = 12 blir skrevet ut (lurespørsmål første står to ganger)
 
 # Gitt følgende kode:
 
@@ -37,4 +37,4 @@
 #     liste2 = liste_operasjon(liste)
 #     print(liste[1])
 
-# Hva blir skrevet ut?
+# Hva blir skrevet ut? 4 blir skrevet ut
