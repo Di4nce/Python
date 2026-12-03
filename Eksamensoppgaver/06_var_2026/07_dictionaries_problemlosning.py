@@ -30,3 +30,18 @@
 # Målepunktet Gosen har 1 målinger med sum 7023 og gjennomsnitt 7023.0     
 
 # Skriv svaret ditt her. Endringer blir lagret automatisk.
+indeks = 0
+antall = {}
+summen = {}
+for sted in liste1:
+    if sted not in antall:
+        antall[sted] = 1
+        summen[sted] = liste2[indeks]
+    else:
+        antall[sted] += 1
+        summen[sted] += liste2[indeks]
+    indeks += 1
+
+for sted in summen:
+    gjennomsnitt = summen[sted] / antall[sted]
+    print(f"Målepunktet {sted} har {antall[sted]} målinger med sum {summen[sted]} og gjennomsnitt {gjennomsnitt}")
