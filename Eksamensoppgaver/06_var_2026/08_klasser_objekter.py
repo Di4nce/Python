@@ -25,3 +25,51 @@
 # kapasitet lik eller større enn den som er oppgitt til funksjonen. (5%)
 
 # Skriv svaret ditt her. Endringer blir lagret automatisk.
+class Rom:
+    def __init__(self, romnavn, kapasitet, romtype):
+        self.kapasitet = kapasitet
+        self.romtype = romtype
+        self.romnavn = romnavn
+
+    def __str__(self):
+        return f"Romnavn: {self.romnavn} romtype: {self.romtype} kapasitet: {self.kapasitet}"
+
+    @property
+    def romnavn(self):
+        return self.__romnavn
+
+    @romnavn.setter
+    def romnavn(self, ny_verdi):
+        if "-" not in ny_verdi:
+            raise ValueError("Mangler bindestrek (-) i romnavn")
+        else:
+            delt = ny_verdi.split("-")
+            bokstav = delt[0]
+            tall = delt[1]
+            riktig_bokstav = bokstav.isalpha()
+            riktig_tall = tall.isdigit()
+        if not riktig_bokstav or not riktig_tall or len(bokstav) != 1 or len(tall) != 3:
+            raise ValueError("Romnavn skal starte med en bokstav, ha en bindestrek og så et tall")
+        else:
+            self.__romnavn = ny_verdi
+
+def romsok(romliste, type, kapasitet):
+    resultat = []
+    for rom in romliste:
+        if (rom.romtype == type) and (rom.kapasitet >= kapasitet):
+            resultat.append(rom)
+    return resultat
+
+if __name__ == "__main__":
+    fortsetter = True
+    alle_rom = []
+    while fortsetter:
+        romnavn = input("Skriv inn et romnavn: ")
+        if romnavn == "":
+            fortsetter = False
+            continue
+        kapasitet = int(input("Skriv inn kapasitet: "))
+        type = input("Skriv inn type rom: ")
+        nytt_rom = Rom(romnavn, kapasitet, type)
+        alle_rom.append(nytt_rom)
+
